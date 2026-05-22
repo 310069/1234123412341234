@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小龍的魔法書 - Arcane Edition</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            /* 柔和奧術色調設定 */
+            --night-blue: #161c2a; /* 深夜奧術藍 */
+            --amethyst-purple: #4c3b6f; /* 深邃紫晶 */
+            --pale-blue: #a3bac7; /* 灰霧藍 (文字說明) */
+            --bg-deep: #0a0e14; /* 最深奧術底色 */
+            --magic-lavender: #b69eff; /* 柔和薰衣草紫 (發光、重點) */
+            --text-title: #fdfaf6; /* 魔法羊皮紙白 (標題) */
+            --magic-gradient: linear-gradient(135deg, #4c3b6f, #161c2a); /* 奧術深邃漸層 */
+            --soft-glow: 0 0 20px rgba(182, 158, 255, 0.25);
+        }
+
+        body { font-family: "Noto Serif TC", serif; margin: 0; background: var(--bg-deep); color: #c4d1d6; overflow-x: hidden; }
+
+        /* 奧術導覽列 - 深色柔和質感 */
+        header {
+            background: rgba(10, 14, 20, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            color: var(--text-title);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--amethyst-purple);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; color: var(--magic-lavender); text-shadow: 0 0 10px rgba(182,158,255,0.4); }
+        
+        .nav { display: flex; list-style: none; gap: 15px; }
+        .nav-item { 
+            font-weight: bold; cursor: pointer; color: var(--text-title); text-decoration: none; 
+            padding: 9px 16px; border-radius: 12px;
+            background: rgba(76, 59, 111, 0.3); border: 1px solid rgba(182,158,255,0.15);
+            transition: all 0.4s ease; display: flex; align-items: center; gap: 7px; font-size: 0.9rem;
+        }
+        .nav-item i { color: var(--magic-lavender); font-size: 1.1rem; opacity: 0.8; }
+        .nav-item:hover { 
+            background: rgba(182,158,255,0.15); border-color: var(--magic-lavender);
+            transform: translateY(-3px); box-shadow: 0 0 15px rgba(182,158,255,0.3);
+        }
+
+        /* 頂部精選輪播圖 */
+        .hero-section { padding: 35px 0; background: var(--night-blue); position: relative; border-bottom: 1px solid #1c2536; }
+        .swiper { width: 92%; max-width: 880px; height: 460px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid #1c2536; }
+        .swiper-slide { display: flex; align-items: center; justify-content: center; background: #fff; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* 內容區塊 */
+        .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+        
+        /* 魔法標題 - 奧術紫線條 */
+        .category-title { 
+            font-size: 1.7rem; color: var(--text-title); margin: 60px 0 25px; padding-left: 18px;
+            border-left: 6px solid var(--amethyst-purple); display: flex; align-items: center; gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* 報告清單 */
+        .report-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        
+        /* 奧術卡片 - 深色柔和 + 微發光邊框 */
+        .report-item {
+            display: flex; background: #111621; border-radius: 18px; overflow: hidden;
+            height: 140px; position: relative; transition: all 0.4s ease;
+            border: 2px solid transparent; /* 預設透明邊框 */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        /* 滑鼠移入：薰衣草紫柔和發光 */
+        .report-item:hover { 
+            transform: translateY(-5px);
+            border-color: var(--magic-lavender);
+            box-shadow: 0 0 15px rgba(182, 158, 255, 0.15), 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .item-img { width: 140px; min-width: 140px; height: 140px; background: #0c0f16; overflow: hidden; }
+        .item-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; opacity: 0.85; }
+        .report-item:hover .item-img img { transform: scale(1.08); opacity: 1; }
+        
+        .item-content { padding: 18px 22px; display: flex; flex-direction: column; justify-content: flex-start; flex-grow: 1; padding-right: 130px; }
+        .item-content h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--text-title); }
+        .item-content p { margin: 0; font-size: 0.85rem; color: #a4acb0; line-height: 1.5; }
+        
+        /* 瀏覽報告按鈕：柔和漸層 + 緩慢脈衝 */
+        .btn-browse {
+            position: absolute; right: 20px; bottom: 18px;
+            background: var(--magic-gradient); color: white; text-decoration: none;
+            padding: 8px 16px; font-size: 0.8rem; font-weight: bold;
+            border-radius: 8px; border: none; overflow: hidden;
+            box-shadow: 0 2px 8px rgba(76, 59, 111, 0.25);
+            transition: all 0.3s ease; display: flex; align-items: center; gap: 7px;
+            animation: soft-pulse 4s infinite; /* 緩慢脈衝 */
+        }
+
+        @keyframes soft-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(182, 158, 255, 0.2); }
+            70% { box-shadow: 0 0 0 10px rgba(182, 158, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(182, 158, 255, 0); }
+        }
+
+        .btn-browse:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(182, 158, 255, 0.4);
+        }
+
+        footer { text-align: center; padding: 50px; background: #080a0e; color: #616e7f; margin-top: 100px; border-top: 3px solid var(--amethyst-purple); font-size: 0.9rem; }
+
+        /* 手機版適應 */
+        @media (max-width: 768px) {
+            header { height: auto; padding: 15px 5%; flex-direction: column; gap: 10px; }
+            .nav { flex-wrap: wrap; justify-content: center; gap: 8px; }
+            .nav-item { padding: 7px 12px; font-size: 0.8rem; }
+            .swiper { height: 320px; }
+            .report-item { height: auto; flex-direction: column; }
+            .item-img { width: 100%; height: 180px; }
+            .item-content { padding: 18px; padding-bottom: 60px; padding-right: 18px; }
+            .btn-browse { width: calc(100% - 36px); right: 18px; bottom: 15px; text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">✨ 小龍的奧術魔法書</div>
+    <div class="nav">
+        <a href="#self" class="nav-item"><i class="fas fa-magic"></i> 自主學習</a>
+        <a href="#explore" class="nav-item"><i class="fas fa-search"></i> 探究</a>
+        <a href="#extend" class="nav-item"><i class="fas fa-feather-alt"></i> 科目延伸</a>
+    </div>
+</header>
+
+<section class="hero-section" data-aos="fade-down">
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="https://drive.google.com/thumbnail?id=1BLQp_YwzvBMQ1EGHSptBdOSrSstkpBiq&sz=w800" alt="精選"></div>
+            <div class="swiper-slide"><img src="https://drive.google.com/thumbnail?id=1fcWpFNknNp4wrdjg6S929IdsBgVj3N-G&sz=w800" alt="精選"></div>
+            <div class="swiper-slide"><img src="https://drive.google.com/thumbnail?id=1mii-dhymV1mSH_chrA2lDDFfxR2egHvT&sz=w800" alt="精選"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</section>
+
+<div class="container">
+    
+    <h2 id="self" class="category-title" data-aos="fade-right">
+        <i class="fas fa-star" style="color:var(--magic-lavender)"></i> 自主學習成果
+    </h2>
+    <div class="report-list">
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1BLQp_YwzvBMQ1EGHSptBdOSrSstkpBiq&sz=w500" alt="營養"></div>
+            <div class="item-content">
+                <h3>自主學習-營養</h3>
+                <p>探索現代營養學與日常飲食調配，內含個人化膳食計畫與深入的健康數據追蹤分析。</p>
+            </div>
+            <a href="https://canva.link/1fpjzu0lrkaytij" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1J5vemPYfe3BbquALo21iAequBNLQwBiK&sz=w500" alt="蔬果加工"></div>
+            <div class="item-content">
+                <h3>自主學習-蔬果加工</h3>
+                <p>食品加工技術實作！詳細紀錄蔬菜與水果的加工原理、實驗步驟與成品保存成果。</p>
+            </div>
+            <a href="https://canva.link/cgmaxnv4ekhbalb" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1QC5CujLedKgdHV2gyDfpJyZ19TPjz0IZ&sz=w500" alt="副食品"></div>
+            <div class="item-content">
+                <h3>自主學習-副食品分析</h3>
+                <p>從嬰幼兒發展與家政生物角度出發，解構不同成長階段副食品的營養配比與調製要點。</p>
+            </div>
+            <a href="https://canva.link/ekzjir69k3zza13" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1CNoDGUqpFgi2YYEuhn7mS9XNuI9MAnSG&sz=w500" alt="台大醫學營"></div>
+            <div class="item-content">
+                <h3>台大醫學營隊成果</h3>
+                <p>參與頂尖大學醫學營隊的實務操作與學習紀錄，點燃對醫學與生醫領域的深度探索熱情。</p>
+            </div>
+            <a href="https://canva.link/yr95uiu38jmteg7" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+    </div>
+
+    <h2 id="explore" class="category-title" data-aos="fade-right">
+        <i class="fas fa-scroll" style="color:var(--magic-lavender)"></i> 探究與實作成果
+    </h2>
+    <div class="report-list">
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1U5uxjaKjWM4wWr4LtL9kmISBK7syRo3r&sz=w500" alt="探究"></div>
+            <div class="item-content">
+                <h3>探究與實作-彭巴效應</h3>
+                <p>針對特定自然現象展開科學探究，包含嚴謹的實驗假設、變因控制與動態數據模型分析。</p>
+            </div>
+            <a href="https://canva.link/yb6sksofiu0402j" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1UEbTnrr8-P9m-pIaAdYPeyREqC19w5kC&sz=w500" alt="骨牌"></div>
+            <div class="item-content">
+                <h3>高二骨牌比賽</h3>
+                <p>團隊合作與機構設計的精彩碰撞！精密計算物理軌道、重力加速度與連鎖反應的歷程紀錄。</p>
+            </div>
+            <a href="https://canva.link/lkof6p5tg4qvmw4" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+    </div>
+
+    <h2 id="extend" class="category-title" data-aos="fade-right">
+        <i class="fas fa-book-open" style="color:var(--magic-lavender)"></i> 學科延伸專題
+    </h2>
+    <div class="report-list">
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1mii-dhymV1mSH_chrA2lDDFfxR2egHvT&sz=w500" alt="生物"></div>
+            <div class="item-content">
+                <h3>選修生物 1</h3>
+                <p>高中生物核心課堂的延伸探索，針對細胞學、分子生物或生理機能進行進階文獻探討。</p>
+            </div>
+            <a href="https://canva.link/gb7k1j1pvpmwqh4" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1NaJC_r5gr5XfXEbxjlBdhCugFaqviG07&sz=w500" alt="英文"></div>
+            <div class="item-content">
+                <h3>英文作文選修</h3>
+                <p>精選多篇邏輯架構完整的寫作作品，展現個人英文批判性思考、修辭與進階語文素養。</p>
+            </div>
+            <a href="https://canva.link/u8k6po5bt7xmegp" target="_browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1vRDUiJX49vx9UqElPHq6RVWPb95SZSqy&sz=w500" alt="歷史"></div>
+            <div class="item-content">
+                <h3>高一校外教學-歷史</h3>
+                <p>實地走訪古蹟與人文地景，結合在地文史脈絡與實地考察成果的整合性社會領域報告。</p>
+            </div>
+            <a href="https://canva.link/3gydso53e81s9it" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+
+        <div class="report-item" data-aos="fade-up">
+            <div class="item-img"><img src="https://drive.google.com/thumbnail?id=1dpdQnM1cmcrcEXcJj23ksrtAhAP2ykDL&sz=w500" alt="音樂"></div>
+            <div class="item-content">
+                <h3>音樂海報設計</h3>
+                <p>結合美學與數位工具，深入剖析特定音樂流派或名家歷史的視覺創意專案。</p>
+            </div>
+            <a href="https://canva.link/z7bah2df97nga1x" target="_blank" class="btn-browse">奧術瀏覽 ➔</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div style="font-size:1.1rem; margin-bottom:10px; color:white;">✨ 小龍的奧術魔法書 V12：靜謐藍紫版 ✨</div>
+    &copy; 2026 Learning Portfolio | Arcane Arts & Knowledge Study
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // 初始化 AOS 動畫
+    AOS.init({ duration: 1000, once: false });
+
+    // 初始化 Swiper 輪播
+    new Swiper('.swiper', {
+        loop: true, autoplay: { delay: 3500, disableOnInteraction: false },
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+    });
+</script>
+
+</body>
+</html>
